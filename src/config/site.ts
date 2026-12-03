@@ -6,8 +6,8 @@ export const siteConfig = {
     "Thoughtfully planned Indian and international holidays, curated itineraries, and dependable travel assistance.",
   contact: {
     phoneDisplay:
-      process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "+91 00000 00000",
-    phoneHref: process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF || "tel:+910000000000",
+      process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "+918169883255",
+    phoneHref: process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF || "tel:+918169883255",
     whatsappNumber:
       process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+918169883255",
     email:
