@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+:root {
+  /* Sampled Brand Palette from Logo.jpeg */
+  --brand-primary: #011339;
+  --brand-primary-dark: #000b2b;
+  --brand-primary-hover: #07225c;
+  --brand-secondary: #1561b5;
+  --brand-secondary-bright: #0374dc;
+  --brand-secondary-hover: #0f4d94;
+  --brand-accent: #ffbb2f;
+  --brand-accent-hover: #f0a818;
+  --brand-accent-deep: #d97a00;
+  --brand-accent-soft: #fff8c3;
+
+  /* Surfaces & Backgrounds */
+  --bg-main: #ffffff;
+  --bg-secondary: #faf8f2;
+  --bg-muted: #f1f4fb;
+  --bg-card: #ffffff;
+
+  /* Typography Colors */
+  --text-primary: #011037;
+  --text-secondary: #3f4857;
+  --text-muted: #5a6475;
+
+  /* Borders & Focus */
+  --border-color: #dce3ee;
+  --border-strong: rgba(1, 19, 57, 0.2);
+  --focus-ring: #0374dc;
+
+  /* Semantic Buttons */
+  --btn-primary-bg: #011339;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover: #1561b5;
+  --btn-accent-bg: #ffbb2f;
+  --btn-accent-text: #011037;
+  --btn-accent-hover: #fed966;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #011339;
+  --btn-secondary-border: rgba(1, 19, 57, 0.22);
+  --btn-secondary-hover: #f1f4fb;
+}
+
+@theme {
+  --color-navy-950: #000b2b;
+  --color-navy-900: #011339;
+  --color-navy-800: #07225c;
+  --color-royal-700: #1561b5;
+  --color-royal-600: #0374dc;
+  --color-royal-500: #3298fc;
+  --color-gold-600: #d97a00;
+  --color-gold-500: #ffbb2f;
+  --color-gold-400: #fed966;
+  --color-gold-300: #fce88f;
+  --color-gold-100: #fff8c3;
+  --color-ivory-50: #ffffff;
+  --color-ivory-100: #faf8f2;
+  --color-ivory-200: #f1f4fb;
+  --color-charcoal-900: #011037;
+  --color-charcoal-700: #3f4857;
+  --color-charcoal-600: #4c5667;
+  --color-charcoal-500: #5a6475;
+  --color-charcoal-400: #8792a3;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-serif: var(--font-bricolage), "Bricolage Grotesque", sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display,
+  .font-serif {
+    font-family: var(--font-display);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
