@@ -9,7 +9,7 @@ export const siteConfig = {
       process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "+91 00000 00000",
     phoneHref: process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF || "tel:+910000000000",
     whatsappNumber:
-      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "910000000000",
+      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+918169883255",
     email:
       process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
       "enquiries@shubhratravels.example",
