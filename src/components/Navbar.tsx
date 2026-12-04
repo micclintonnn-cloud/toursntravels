@@ -10,8 +10,8 @@ import { useSiteConfig } from "./SiteConfigContext";
 const navLinks = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
-  { label: "India Tours", href: "/packages?scope=India" },
-  { label: "International Tours", href: "/packages?scope=International" },
+  { label: "India Tours", href: "/packages" },
+  { label: "Beach Holidays", href: "/destinations?filter=Beaches" },
   { label: "Group Packages", href: "/packages?group=true" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },

@@ -4,7 +4,7 @@ export function getSiteConfig() {
     shortName: "Shubhra",
     tagline: "Your Journey... Our Responsibility...",
     description:
-      "Thoughtfully planned Indian and international holidays, curated itineraries, and dependable travel assistance.",
+      "Thoughtfully planned Indian holidays, beach escapes, curated itineraries, and dependable travel assistance.",
     contact: {
       phoneDisplay: process.env.CONTACT_PHONE_DISPLAY || "+91 81698 83255",
       phoneHref: process.env.CONTACT_PHONE_HREF || "tel:+918169883255",
@@ -13,10 +13,9 @@ export function getSiteConfig() {
       secondaryPhoneHref:
         process.env.CONTACT_PHONE_2_HREF || "tel:+917447852578",
       whatsappNumber: process.env.WHATSAPP_NUMBER || "918169883255",
-      email: process.env.CONTACT_EMAIL || "enquiries@shubhratravels.example",
+      email: process.env.CONTACT_EMAIL || "enquiries@shubhratours.in",
       officeAddress:
-        process.env.OFFICE_ADDRESS ||
-        "Configurable Office Address Placeholder, India",
+        process.env.OFFICE_ADDRESS || "Mumbai, Maharashtra, India",
       workingHours:
         process.env.WORKING_HOURS || "Monday – Saturday, 9:30 AM – 7:00 PM IST",
     },
@@ -27,9 +26,7 @@ export function getSiteConfig() {
     },
     notices: {
       pricingDisclaimer:
-        "Illustrative sample pricing shown per person on twin-sharing basis. Final quote is confirmed based on travel dates and availability.",
-      reviewsDisclaimer:
-        "Sample placeholder testimonials shown for layout preview until verified customer reviews are published.",
+        "Starting prices are per person on a twin-sharing basis. Final quotes are confirmed based on travel dates, hotel category, and availability.",
       bookingDisclaimer:
         "Online payment is not processed on this website. Submitting a booking request reserves no seats automatically; our travel desk will confirm availability and share an official payment link.",
     },

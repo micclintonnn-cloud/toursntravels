@@ -16,7 +16,7 @@ export default function TermsPage() {
             Terms &amp; Conditions
           </h1>
           <p className="text-sm leading-relaxed text-charcoal-700">
-            All tour packages, itineraries, and illustrative INR pricing displayed
+            All tour packages, itineraries, and starting INR pricing displayed
             on {siteConfig.brandName} are subject to availability and seasonal
             revisions at the time of final confirmation.
           </p>

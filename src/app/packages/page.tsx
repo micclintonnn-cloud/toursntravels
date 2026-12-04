@@ -6,7 +6,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 export const metadata: Metadata = {
   title: "Tour Packages",
   description:
-    "Browse curated India tours, international holidays, and group departures by Shubhra Tours & Travels.",
+    "Browse curated India tours, beach escapes, and group departures by Shubhra Tours & Travels.",
 };
 
 export default function PackagesPage() {
@@ -21,8 +21,8 @@ export default function PackagesPage() {
             Tour Packages
           </h1>
           <p className="mt-3 max-w-2xl text-[clamp(0.875rem,2vw,1rem)] leading-relaxed text-ivory-200/85">
-            Thoughtfully paced itineraries across India and select international
-            destinations—every package can be customized to your travel dates.
+            Thoughtfully paced itineraries across India—every package can be
+            customized to your travel dates and departure city.
           </p>
         </div>
       </section>

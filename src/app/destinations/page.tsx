@@ -6,7 +6,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 export const metadata: Metadata = {
   title: "Destinations",
   description:
-    "Explore curated Indian, beach, island, and international travel destinations with Shubhra Tours & Travels.",
+    "Explore curated Indian, beach, and island travel destinations with Shubhra Tours & Travels.",
 };
 
 export default function DestinationsPage() {
@@ -22,7 +22,7 @@ export default function DestinationsPage() {
           </h1>
           <p className="mt-3 max-w-2xl text-[clamp(0.875rem,2vw,1rem)] leading-relaxed text-ivory-200/85">
             From snow-crowned Himalayan passes and desert palaces to sunlit
-            beaches, coral lagoons, and international cityscapes.
+            beaches and coral island lagoons across India.
           </p>
         </div>
       </section>

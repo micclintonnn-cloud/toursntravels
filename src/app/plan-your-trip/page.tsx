@@ -5,7 +5,7 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 export const metadata: Metadata = {
   title: "Plan Your Trip",
   description:
-    "Request a personalized Indian or international holiday itinerary from Shubhra Tours & Travels.",
+    "Request a personalized Indian holiday or beach getaway itinerary from Shubhra Tours & Travels.",
 };
 
 export default async function PlanYourTripPage({

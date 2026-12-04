@@ -56,24 +56,6 @@ export const destinationGeoMap: Record<string, DestinationGeo> = {
     roadReachable: false,
     note: "Coral island destination reached by flight/ship; enter custom road km if booking mainland transfers.",
   },
-  dubai: {
-    lat: 25.2048,
-    lng: 55.2708,
-    roadReachable: false,
-    note: "International destination reached by flight; ₹11/km applies to Indian road routes or airport drop.",
-  },
-  bali: {
-    lat: -8.4095,
-    lng: 115.1889,
-    roadReachable: false,
-    note: "International island destination reached by flight; ₹11/km applies to Indian road routes.",
-  },
-  switzerland: {
-    lat: 47.0502,
-    lng: 8.3093,
-    roadReachable: false,
-    note: "International destination reached by flight; ₹11/km applies to Indian road routes.",
-  },
 };
 
 function toRad(deg: number): number {

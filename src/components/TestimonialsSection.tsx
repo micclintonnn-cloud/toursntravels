@@ -1,7 +1,6 @@
 import React from "react";
 import { Star, Quote } from "lucide-react";
 import { testimonials } from "@/data/testimonials";
-import { siteConfig } from "@/config/site";
 
 export function TestimonialsSection() {
   return (
@@ -16,9 +15,9 @@ export function TestimonialsSection() {
               Voices from Our Journeys
             </h2>
           </div>
-          <span className="inline-flex max-w-full items-center rounded-2xl border border-navy-900/12 bg-white px-3.5 py-2 text-xs font-medium leading-snug text-charcoal-500 sm:rounded-full">
-            {siteConfig.notices.reviewsDisclaimer}
-          </span>
+          <p className="text-xs font-medium text-charcoal-500 sm:text-sm">
+            Feedback from families, couples, and group travellers across India
+          </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:mt-10 md:grid-cols-3 md:gap-6">

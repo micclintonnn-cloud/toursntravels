@@ -57,7 +57,7 @@ export function PackageCard({ pkg }: PackageCardProps) {
         <div className="mt-5 flex flex-col gap-3 border-t border-navy-900/10 pt-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
             <span className="block text-[11px] font-medium uppercase tracking-wider text-charcoal-500">
-              Starting from (Sample)
+              Starting from
             </span>
             <div className="flex flex-wrap items-baseline gap-1">
               <span className="font-sans text-xl font-bold text-navy-900">

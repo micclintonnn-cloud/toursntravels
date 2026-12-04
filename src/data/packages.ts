@@ -23,7 +23,6 @@ export interface PackageReview {
   city: string;
   rating: number;
   comment: string;
-  isSamplePlaceholder: true;
 }
 
 export interface TourPackage {
@@ -31,7 +30,7 @@ export interface TourPackage {
   title: string;
   destinationSlug: string;
   destinationName: string;
-  scope: "India" | "International";
+  scope: "India";
   category: TravelStyle;
   isGroupTour?: boolean;
   duration: string;
@@ -220,11 +219,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Kulkarni Family",
-        city: "Pune (Sample Review)",
+        city: "Pune",
         rating: 5,
         comment:
           "Smooth airport pickup, clean houseboat, and a very attentive driver throughout our 6-day trip.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -338,11 +336,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Rohan D.",
-        city: "Mumbai (Sample Review)",
+        city: "Mumbai",
         rating: 5,
         comment:
           "The houseboat crew was wonderful and Munnar's boutique stay had incredible valley views.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -464,11 +461,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Vikram S.",
-        city: "Delhi (Sample Review)",
+        city: "Delhi",
         rating: 5,
         comment:
           "Having Day 1 strictly for rest made all the difference. Everything from permits to camps was spotless.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -589,11 +585,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Nair Couple",
-        city: "Bengaluru (Sample Review)",
+        city: "Bengaluru",
         rating: 5,
         comment:
           "Well-organized group departure with great hotel choices in Jaipur and Udaipur.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -705,11 +700,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Mehta Family",
-        city: "Ahmedabad (Sample Review)",
+        city: "Ahmedabad",
         rating: 5,
         comment:
           "Every ferry transfer and resort check-in was timed to perfection. Radhanagar Beach was unforgettable.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -819,11 +813,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Ananya P.",
-        city: "Kolkata (Sample Review)",
+        city: "Kolkata",
         rating: 5,
         comment:
           "Dawki's river and the Nongriat trek were highlights of the year. Great local guide support.",
-        isSamplePlaceholder: true,
       },
     ],
     featuredOnHome: true,
@@ -919,11 +912,10 @@ export const tourPackages: TourPackage[] = [
     reviews: [
       {
         author: "Joshi Family",
-        city: "Nagpur (Sample Review)",
+        city: "Nagpur",
         rating: 5,
         comment:
           "Ideal pace for our parents—peaceful Ganga Aarti arrangements and very clean hotels.",
-        isSamplePlaceholder: true,
       },
     ],
   },
@@ -1070,291 +1062,6 @@ export const tourPackages: TourPackage[] = [
       "30+ days before departure: 85% refundable",
       "15–29 days before departure: 50% of package cost",
       "0–14 days before departure: Non-refundable",
-    ],
-    reviews: [],
-  },
-  {
-    slug: "dubai-skyline-desert-family-tour",
-    title: "Dubai Skyline, Desert Safari & Marina Highlights",
-    destinationSlug: "dubai",
-    destinationName: "Dubai",
-    scope: "International",
-    category: "Family Holidays",
-    duration: "4 Nights / 5 Days",
-    days: 5,
-    nights: 4,
-    startingPriceInr: 54900,
-    shortDescription:
-      "Burj Khalifa 124th floor, Dubai Marina dhow dinner cruise, and golden-hour desert safari.",
-    overview:
-      "An effortless 5-day Dubai family holiday with 4-star central accommodation, visa assistance, airport transfers, and top experiences pre-booked.",
-    departureInfo: "Daily departures from major Indian metro airports (BOM / DEL / BLR / PNQ)",
-    accommodation: "4-Star Hotel in Downtown / Sheikh Zayed Road",
-    transport: "Private Airport Transfers + Seat-in-Coach / Private Tour Transfers",
-    mealsSummary: "Daily Breakfast + Desert BBQ Dinner + Marina Cruise Dinner",
-    image:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
-    ],
-    highlights: [
-      "Burj Khalifa At The Top (Non-Prime) + Dubai Fountain",
-      "4x4 Dune Bashing Desert Safari with BBQ Dinner",
-      "Dubai Marina Dhow Dinner Cruise",
-      "Half-day Dubai City Tour & Palm Jumeirah photo stop",
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrival & Dubai Marina Dhow Cruise",
-        location: "Dubai",
-        description:
-          "Private transfer from Dubai International Airport. Evening Marina Dhow Cruise with international buffet dinner.",
-        meals: "Dinner",
-        stay: "4-Star Hotel, Dubai",
-      },
-      {
-        day: 2,
-        title: "Dubai City Tour & Burj Khalifa",
-        location: "Dubai",
-        description:
-          "Guided tour of Jumeirah Mosque, Al Fahidi District, and Palm Jumeirah, followed by Burj Khalifa 124th floor observation deck.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Dubai",
-      },
-      {
-        day: 3,
-        title: "Desert Safari & Starlit BBQ",
-        location: "Dubai Desert",
-        description:
-          "Morning at leisure for Dubai Mall or Miracle Garden. Afternoon 4x4 desert safari with live cultural shows and BBQ dinner.",
-        meals: "Breakfast & Dinner",
-        stay: "4-Star Hotel, Dubai",
-      },
-      {
-        day: 4,
-        title: "Abu Dhabi Grand Mosque / Leisure Day",
-        location: "Dubai / Abu Dhabi",
-        description:
-          "Optional full-day excursion to Sheikh Zayed Grand Mosque & Ferrari World, or shopping at Gold & Spice Souks.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Dubai",
-      },
-      {
-        day: 5,
-        title: "Departure",
-        location: "Dubai",
-        description: "Check out and private airport transfer for your return flight.",
-        meals: "Breakfast",
-        stay: "Departure",
-      },
-    ],
-    inclusions: [
-      "4 nights 4-star hotel with daily breakfast",
-      "Burj Khalifa, Desert Safari & Marina Cruise tickets",
-      "Return Dubai airport transfers & UAE tourist visa assistance",
-    ],
-    exclusions: [
-      "International airfare, Tourism Dirham fee, lunches & 5% GST + TCS as applicable",
-    ],
-    cancellationPolicy: [
-      "30+ days before departure: 85% refundable (visa fees non-refundable once applied)",
-      "15–29 days before departure: 50% of package cost",
-      "0–14 days before departure: Non-refundable",
-    ],
-    reviews: [],
-  },
-  {
-    slug: "bali-ubud-uluwatu-honeymoon",
-    title: "Bali Ubud Jungle Villas & Uluwatu Sunset Escape",
-    destinationSlug: "bali",
-    destinationName: "Bali",
-    scope: "International",
-    category: "Honeymoon Packages",
-    duration: "5 Nights / 6 Days",
-    days: 6,
-    nights: 5,
-    startingPriceInr: 49500,
-    shortDescription:
-      "Private pool villa in Ubud, Nusa Penida cliffside tour, and Uluwatu temple sunset.",
-    overview:
-      "Designed for couples seeking serenity and island beauty—splitting your stay between Ubud's lush emerald valleys and Seminyak's golden coast.",
-    departureInfo: "Daily departures · Ngurah Rai International Airport (DPS), Denpasar",
-    accommodation: "3 Nights Ubud Private Pool Villa + 2 Nights Seminyak Boutique Resort",
-    transport: "Private AC Car with English-speaking Balinese driver-guide",
-    mealsSummary: "Daily Breakfast + 1 Candlelight Dinner",
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
-    ],
-    highlights: [
-      "Ubud Tegallalang Rice Terraces & Kintamani volcano view",
-      "Nusa Penida West Island speedboat excursion",
-      "Uluwatu Cliff Temple & Kecak Fire Dance",
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrival in Bali & Ubud Transfer",
-        location: "Ubud",
-        description: "Warm floral welcome at Denpasar Airport and private transfer to your Ubud pool villa.",
-        meals: "None",
-        stay: "Private Pool Villa, Ubud",
-      },
-      {
-        day: 2,
-        title: "Kintamani Highlands & Tegallalang Terraces",
-        location: "Ubud",
-        description: "Visit Tegallalang rice terraces, coffee plantation, and Mt. Batur caldera viewpoint.",
-        meals: "Breakfast",
-        stay: "Private Pool Villa, Ubud",
-      },
-      {
-        day: 3,
-        title: "Waterfalls & Balinese Spa Ritual",
-        location: "Ubud",
-        description: "Morning visit to Tegenungan Waterfall followed by a 90-minute couple's Balinese spa session.",
-        meals: "Breakfast & Dinner",
-        stay: "Private Pool Villa, Ubud",
-      },
-      {
-        day: 4,
-        title: "Nusa Penida Island Day Tour",
-        location: "Nusa Penida & Seminyak",
-        description:
-          "Fast boat to Nusa Penida visiting Kelingking Beach, Broken Beach, and Angel's Billabong before checking into Seminyak.",
-        meals: "Breakfast & Lunch",
-        stay: "Boutique Resort, Seminyak",
-      },
-      {
-        day: 5,
-        title: "Uluwatu Cliff Temple & Jimbaran Sunset",
-        location: "Uluwatu",
-        description: "Relaxed morning by the beach, then Uluwatu Temple sunset and Kecak dance.",
-        meals: "Breakfast",
-        stay: "Boutique Resort, Seminyak",
-      },
-      {
-        day: 6,
-        title: "Denpasar Departure",
-        location: "Bali",
-        description: "Private transfer to Denpasar Airport.",
-        meals: "Breakfast",
-        stay: "Departure",
-      },
-    ],
-    inclusions: [
-      "5 nights villa & resort accommodation with breakfast",
-      "Private vehicle & driver for all tours",
-      "Nusa Penida return fast-boat with island tour",
-    ],
-    exclusions: ["International flights, Indonesia Visa on Arrival & 5% GST + TCS"],
-    cancellationPolicy: [
-      "30+ days before departure: 90% refundable",
-      "15–29 days before departure: 50% of package cost",
-      "0–14 days before departure: Non-refundable",
-    ],
-    reviews: [],
-  },
-  {
-    slug: "switzerland-scenic-alpine-rail",
-    title: "Switzerland Scenic Rail & Alpine Peaks",
-    destinationSlug: "switzerland",
-    destinationName: "Switzerland",
-    scope: "International",
-    category: "Luxury Holidays",
-    duration: "6 Nights / 7 Days",
-    days: 7,
-    nights: 6,
-    startingPriceInr: 148000,
-    shortDescription:
-      "Lucerne, Interlaken, Jungfraujoch Top of Europe, and Mt. Titlis with seamless Swiss Travel Pass.",
-    overview:
-      "An unhurried Swiss rail holiday linking lakeside Lucerne, alpine Interlaken, and Zurich—using Switzerland's world-renowned panoramic trains.",
-    departureInfo: "Year-round custom & small-group departures · Zurich Airport (ZRH)",
-    accommodation: "4-Star Central Hotels in Lucerne, Interlaken & Zurich",
-    transport: "2nd Class / 1st Class Swiss Travel Pass (Trains, Boats & City Trams)",
-    mealsSummary: "Daily Continental Breakfast included",
-    image:
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80",
-    ],
-    highlights: [
-      "Jungfraujoch – Top of Europe cogwheel excursion",
-      "Mt. Titlis Rotair revolving cable car",
-      "Lucerne–Interlaken Express panoramic train",
-      "Rhine Falls & Zurich Old Town",
-    ],
-    itinerary: [
-      {
-        day: 1,
-        title: "Zurich Arrival to Lucerne",
-        location: "Lucerne",
-        description: "Arrive at Zurich Airport and board a direct train to lakeside Lucerne. Walk the Chapel Bridge.",
-        meals: "None",
-        stay: "4-Star Hotel, Lucerne",
-      },
-      {
-        day: 2,
-        title: "Mt. Titlis & Ice Flyer",
-        location: "Engelberg / Lucerne",
-        description: "Train to Engelberg and ascend Mt. Titlis via the revolving Rotair cable car.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Lucerne",
-      },
-      {
-        day: 3,
-        title: "Lucerne–Interlaken Express",
-        location: "Interlaken",
-        description: "Scenic Brünig Pass rail journey to Interlaken nestled between Lakes Thun and Brienz.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Interlaken",
-      },
-      {
-        day: 4,
-        title: "Jungfraujoch – Top of Europe",
-        location: "Interlaken",
-        description: "Full-day alpine rail ascent to Europe's highest railway station at 3,454 meters.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Interlaken",
-      },
-      {
-        day: 5,
-        title: "Interlaken to Zermatt or Bern Day Trip",
-        location: "Interlaken",
-        description: "Use your Swiss Travel Pass for a day excursion to Bern's UNESCO Old Town or Zermatt.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Interlaken",
-      },
-      {
-        day: 6,
-        title: "Interlaken to Zurich & Rhine Falls",
-        location: "Zurich",
-        description: "Train to Zurich, afternoon visit to Europe's largest waterfall at Rhine Falls.",
-        meals: "Breakfast",
-        stay: "4-Star Hotel, Zurich",
-      },
-      {
-        day: 7,
-        title: "Zurich Departure",
-        location: "Zurich",
-        description: "Direct airport train to Zurich Airport for your flight home.",
-        meals: "Breakfast",
-        stay: "Departure",
-      },
-    ],
-    inclusions: [
-      "6 nights 4-star central hotel stays with breakfast",
-      "8-Day Swiss Travel Pass",
-      "Jungfraujoch & Mt. Titlis excursion tickets",
-    ],
-    exclusions: ["International flights, Schengen Visa fees, lunches, dinners & GST/TCS"],
-    cancellationPolicy: [
-      "45+ days before departure: 85% refundable",
-      "20–44 days before departure: 50% of package cost",
-      "0–19 days before departure: Non-refundable",
     ],
     reviews: [],
   },

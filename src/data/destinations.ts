@@ -1,8 +1,8 @@
 export interface Destination {
   slug: string;
   name: string;
-  region: "North India" | "South India" | "West India" | "Northeast India" | "Islands" | "International";
-  category: "India" | "International";
+  region: "North India" | "South India" | "West India" | "Northeast India" | "Islands";
+  category: "India";
   tagline: string;
   shortDescription: string;
   overview: string;
@@ -280,82 +280,6 @@ export const destinations: Destination[] = [
     ],
     featuredOnHome: true,
     isBeachDestination: true,
-  },
-  {
-    slug: "dubai",
-    name: "Dubai",
-    region: "International",
-    category: "International",
-    tagline: "Architectural marvels, desert safaris & marina evenings",
-    shortDescription:
-      "Combine Burj Khalifa skyline views and Dubai Creek heritage souks with golden-hour desert safaris and family theme parks.",
-    overview:
-      "A favourite short-haul international getaway from India, Dubai pairs futuristic cityscapes with warm Arabian hospitality, curated desert dining, and seamless airport-to-hotel transfers.",
-    bestTime: "November – March",
-    idealDuration: "4 to 6 Days",
-    highlights: [
-      "Burj Khalifa At The Top & Dubai Fountain",
-      "Evening Desert Safari with BBQ dinner",
-      "Dubai Marina Dhow Cruise & Palm Jumeirah",
-      "Al Fahidi Historical District & Gold Souk",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1200&q=80",
-    ],
-    featuredOnHome: false,
-  },
-  {
-    slug: "bali",
-    name: "Bali",
-    region: "International",
-    category: "International",
-    tagline: "Emerald rice terraces, cliff temples & island villas",
-    shortDescription:
-      "Balance Ubud's tranquil jungle retreats and Tegallalang terraces with Uluwatu sunsets and Nusa Penida coastal cliffs.",
-    overview:
-      "Bali blends spiritual artistry, warm island hospitality, and private pool villas—making it ideal for honeymoons, wellness escapes, and small-group retreats.",
-    bestTime: "April – October",
-    idealDuration: "5 to 7 Days",
-    highlights: [
-      "Ubud rice terraces & sacred Tirta Empul temple",
-      "Nusa Penida Kelingking cliffside day excursion",
-      "Uluwatu cliff temple & Kecak sunset dance",
-      "Seminyak beachfront dining & spa rituals",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
-    ],
-    featuredOnHome: false,
-    isBeachDestination: true,
-  },
-  {
-    slug: "switzerland",
-    name: "Switzerland",
-    region: "International",
-    category: "International",
-    tagline: "Alpine railways, glacial peaks & lakeside towns",
-    shortDescription:
-      "Ride panoramic scenic trains past turquoise lakes, ascend Mt. Titlis and Jungfraujoch, and stroll Lucerne's wooden bridges.",
-    overview:
-      "Experience Europe's most iconic alpine landscapes with seamless Swiss Travel Pass rail connections, central boutique hotels, and curated mountain excursions.",
-    bestTime: "May – September & December – February",
-    idealDuration: "6 to 8 Days",
-    highlights: [
-      "Jungfraujoch – Top of Europe alpine rail journey",
-      "Lucerne Chapel Bridge & Lake Lucerne cruise",
-      "Mt. Titlis Rotair cable car from Engelberg",
-      "Interlaken & Grindelwald valley panoramas",
-    ],
-    image:
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80",
-    gallery: [
-      "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80",
-    ],
-    featuredOnHome: false,
   },
   {
     slug: "gokarna",

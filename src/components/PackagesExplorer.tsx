@@ -15,13 +15,13 @@ import { siteConfig } from "@/config/site";
 
 export function PackagesExplorer() {
   const searchParams = useSearchParams();
-  const initialScope = searchParams.get("scope") || "All";
+  const initialRegion = searchParams.get("region") || "All";
   const initialDest = searchParams.get("destination") || "";
   const initialCategory = searchParams.get("category") || "All";
   const initialGroup = searchParams.get("group") === "true";
   const initialDeparture = searchParams.get("departure") || "Mumbai";
 
-  const [scope, setScope] = useState(initialScope);
+  const [regionFilter, setRegionFilter] = useState(initialRegion);
   const [destinationSlug, setDestinationSlug] = useState(initialDest);
   const [sourceCity, setSourceCity] = useState(initialDeparture);
   const [category, setCategory] = useState(initialCategory);
@@ -37,7 +37,10 @@ export function PackagesExplorer() {
 
   const filtered = useMemo(() => {
     const list = tourPackages.filter((pkg) => {
-      if (scope !== "All" && pkg.scope !== scope) return false;
+      if (regionFilter !== "All") {
+        const dest = destinations.find((d) => d.slug === pkg.destinationSlug);
+        if (!dest || dest.region !== regionFilter) return false;
+      }
       if (destinationSlug && pkg.destinationSlug !== destinationSlug) return false;
       if (category !== "All" && pkg.category !== category) return false;
       if (groupOnly && !pkg.isGroupTour) return false;
@@ -54,10 +57,10 @@ export function PackagesExplorer() {
       return [...list].sort((a, b) => a.days - b.days);
     }
     return list;
-  }, [scope, destinationSlug, category, groupOnly, sortBy]);
+  }, [regionFilter, destinationSlug, category, groupOnly, sortBy]);
 
   const resetFilters = () => {
-    setScope("All");
+    setRegionFilter("All");
     setDestinationSlug("");
     setSourceCity("Mumbai");
     setCategory("All");
@@ -131,20 +134,23 @@ export function PackagesExplorer() {
 
             <div className="min-w-0">
               <label
-                htmlFor="filter-scope"
+                htmlFor="filter-region"
                 className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500"
               >
-                Region Scope
+                Region
               </label>
               <select
-                id="filter-scope"
-                value={scope}
-                onChange={(e) => setScope(e.target.value)}
+                id="filter-region"
+                value={regionFilter}
+                onChange={(e) => setRegionFilter(e.target.value)}
                 className="mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl border border-navy-900/15 bg-ivory-100 px-3 py-2 text-sm font-medium text-navy-900 focus:border-royal-600 focus:bg-white focus:outline-none"
               >
                 <option value="All">All Regions</option>
-                <option value="India">India Tours</option>
-                <option value="International">International Tours</option>
+                <option value="North India">North India</option>
+                <option value="South India">South India</option>
+                <option value="West India">West India</option>
+                <option value="Northeast India">Northeast India</option>
+                <option value="Islands">Islands</option>
               </select>
             </div>
 

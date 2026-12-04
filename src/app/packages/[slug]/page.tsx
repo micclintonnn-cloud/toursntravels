@@ -305,14 +305,9 @@ export default async function PackageDetailPage({
 
             {/* Customer Reviews */}
             <div className="rounded-2xl border border-navy-900/12 bg-white p-5 sm:p-8 shadow-sm">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <h2 className="font-display text-2xl font-bold text-navy-900">
-                  Traveller Reviews
-                </h2>
-                <span className="text-xs text-charcoal-500">
-                  {siteConfig.notices.reviewsDisclaimer}
-                </span>
-              </div>
+              <h2 className="font-display text-2xl font-bold text-navy-900">
+                Traveller Reviews
+              </h2>
 
               {pkg.reviews.length > 0 ? (
                 <div className="mt-5 space-y-4">
@@ -340,8 +335,8 @@ export default async function PackageDetailPage({
                 </div>
               ) : (
                 <p className="mt-4 text-sm text-charcoal-600">
-                  Verified customer reviews for this itinerary will appear here once
-                  published.
+                  Contact our travel desk for custom hotel upgrades, seasonal
+                  departures, and tailored itinerary advice for this route.
                 </p>
               )}
             </div>
@@ -351,7 +346,7 @@ export default async function PackageDetailPage({
           <aside className="min-w-0 lg:col-span-4">
             <div className="lg:sticky lg:top-24 rounded-2xl border border-navy-900/15 bg-white p-5 shadow-md sm:p-6">
               <span className="text-[11px] font-semibold uppercase tracking-wider text-charcoal-500">
-                Illustrative Starting Price
+                Starting Price
               </span>
               <div className="mt-1 flex flex-wrap items-baseline gap-1.5">
                 <span className="font-sans text-3xl font-bold text-navy-900">
@@ -419,7 +414,7 @@ export default async function PackageDetailPage({
         <div className="mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
             <span className="block text-[10px] font-semibold uppercase tracking-wider text-charcoal-500">
-              From (Sample)
+              Starting from
             </span>
             <span className="text-base font-bold text-navy-900 sm:text-lg">
               {formatInr(pkg.startingPriceInr)}

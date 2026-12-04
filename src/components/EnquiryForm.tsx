@@ -215,7 +215,7 @@ export function EnquiryForm({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="your@email.com"
             className="mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl border border-navy-900/15 bg-ivory-100 px-3.5 py-2.5 text-sm text-navy-900 focus:border-royal-600 focus:bg-white focus:outline-none sm:px-4"
           />
           {errors.email && (

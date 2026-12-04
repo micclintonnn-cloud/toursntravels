@@ -16,7 +16,7 @@ const popularDestinations = [
 const quickLinks = [
   { name: "Home", href: "/" },
   { name: "All Destinations", href: "/destinations" },
-  { name: "India & International Packages", href: "/packages" },
+  { name: "Tour Packages", href: "/packages" },
   { name: "Plan Your Trip", href: "/plan-your-trip" },
   { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
@@ -35,8 +35,9 @@ export function Footer() {
           <div className="min-w-0 space-y-4">
             <BrandLogo variant="light" showTagline size="md" />
             <p className="text-sm leading-relaxed text-ivory-200/80">
-              Thoughtfully curated Indian and international holidays designed with
-              care, transparent pricing, and dependable travel assistance.
+              Thoughtfully curated Indian holidays, beach escapes, and group tours
+              designed with care, transparent pricing, and dependable travel
+              assistance.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <a

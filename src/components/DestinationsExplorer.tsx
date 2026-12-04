@@ -13,7 +13,6 @@ const regionFilters = [
   "West India",
   "Northeast India",
   "Islands",
-  "International",
 ] as const;
 
 export function DestinationsExplorer() {
