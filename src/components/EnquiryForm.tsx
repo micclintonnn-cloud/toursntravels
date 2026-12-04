@@ -10,6 +10,7 @@ import {
   estimateRouteFare,
 } from "@/data/distances";
 import { getWhatsAppUrl } from "@/config/site";
+import { useSiteConfig } from "./SiteConfigContext";
 
 interface EnquiryFormProps {
   defaultPackageSlug?: string;
@@ -29,6 +30,7 @@ export function EnquiryForm({
   defaultDestinationSlug = "",
   mode = "plan",
 }: EnquiryFormProps) {
+  const siteConfig = useSiteConfig();
   const [fullName, setFullName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
@@ -134,7 +136,7 @@ export function EnquiryForm({
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <a
-            href={getWhatsAppUrl(whatsappSummary)}
+            href={getWhatsAppUrl(whatsappSummary, siteConfig.contact.whatsappNumber)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white hover:bg-royal-700 transition-colors sm:w-auto"
@@ -413,7 +415,7 @@ export function EnquiryForm({
         </button>
 
         <a
-          href={getWhatsAppUrl(whatsappSummary)}
+          href={getWhatsAppUrl(whatsappSummary, siteConfig.contact.whatsappNumber)}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full border border-navy-900/20 px-5 py-3 text-xs font-semibold text-navy-900 hover:bg-ivory-200 transition-colors sm:w-auto"

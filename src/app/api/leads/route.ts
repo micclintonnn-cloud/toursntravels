@@ -91,7 +91,7 @@ export async function POST(request: Request) {
 
     const notifyEmail = (
       process.env.ALERT_TO_EMAIL ||
-      process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
+      process.env.CONTACT_EMAIL ||
       ""
     ).trim();
     const resendApiKey = (process.env.RESEND_API_KEY || "").trim();

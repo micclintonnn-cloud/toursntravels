@@ -11,8 +11,10 @@ import {
   estimateRouteFare,
 } from "@/data/distances";
 import { getWhatsAppUrl } from "@/config/site";
+import { useSiteConfig } from "./SiteConfigContext";
 
 export function RoutePriceCalculator() {
+  const siteConfig = useSiteConfig();
   const [sourceCity, setSourceCity] = useState("Pune");
   const [destinationSlug, setDestinationSlug] = useState("goa");
   const [tripType, setTripType] = useState<"round-trip" | "one-way">("round-trip");
@@ -237,7 +239,7 @@ export function RoutePriceCalculator() {
                   <ArrowRight className="h-4 w-4 shrink-0" />
                 </Link>
                 <a
-                  href={getWhatsAppUrl(whatsappMessage)}
+                  href={getWhatsAppUrl(whatsappMessage, siteConfig.contact.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-white/30 px-4 py-3 text-xs font-semibold text-white hover:bg-white/10 transition-colors"

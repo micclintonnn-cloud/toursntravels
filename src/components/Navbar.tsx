@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone, ArrowRight } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
-import { siteConfig } from "@/config/site";
+import { useSiteConfig } from "./SiteConfigContext";
 
 const navLinks = [
   { label: "Home", href: "/" },
@@ -18,6 +18,7 @@ const navLinks = [
 ];
 
 export function Navbar() {
+  const siteConfig = useSiteConfig();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
