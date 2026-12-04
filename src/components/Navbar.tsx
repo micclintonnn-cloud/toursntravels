@@ -49,7 +49,7 @@ export function Navbar() {
           : "bg-white/95 backdrop-blur-sm border-b border-navy-900/10"
       }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5 lg:px-8">
         <Link
           href="/"
           aria-label="Shubhra Tours & Travels Home"
@@ -61,7 +61,7 @@ export function Navbar() {
         {/* Desktop Navigation */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-6"
+          className="hidden xl:flex items-center gap-5"
         >
           {navLinks.map((link) => {
             const baseHref = link.href.split("?")[0];
