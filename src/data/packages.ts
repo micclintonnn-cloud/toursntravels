@@ -6,7 +6,8 @@ export type TravelStyle =
   | "Group Tours"
   | "Luxury Holidays"
   | "Spiritual Journeys"
-  | "Corporate Trips";
+  | "Corporate Trips"
+  | "Beach Holidays";
 
 export interface ItineraryDay {
   day: number;
@@ -98,6 +99,11 @@ export const travelStyles: {
     name: "Corporate Trips",
     subtitle: "Seamless offsites & executive retreats",
     iconName: "Briefcase",
+  },
+  {
+    name: "Beach Holidays",
+    subtitle: "Sunlit coves, coastal calm & island shores",
+    iconName: "Waves",
   },
 ];
 
@@ -1351,6 +1357,250 @@ export const tourPackages: TourPackage[] = [
       "0–19 days before departure: Non-refundable",
     ],
     reviews: [],
+  },
+  {
+    slug: "gokarna-karwar-coastal-trail",
+    title: "Gokarna & Karwar Crescent Beaches Retreat",
+    destinationSlug: "gokarna",
+    destinationName: "Gokarna",
+    scope: "India",
+    category: "Beach Holidays",
+    duration: "3 Nights / 4 Days",
+    days: 4,
+    nights: 3,
+    startingPriceInr: 18500,
+    shortDescription:
+      "Beach-hopping trails across Om, Kudle & Paradise beaches paired with peaceful coastal resort stays.",
+    overview:
+      "Designed for travellers seeking uncrowded Arabian Sea beaches, scenic cliff walks, and relaxed coastal evenings without the rush of crowded boardwalks.",
+    departureInfo: "Year-round custom departures · Arrival via Goa (GOI/GOX) or Hubballi (HBX)",
+    accommodation: "Boutique Beachfront Cottages in Gokarna",
+    transport: "Private AC Sedan / SUV for transfers & coastal sightseeing",
+    mealsSummary: "Daily Breakfast included",
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
+    ],
+    highlights: [
+      "Guided coastal walk connecting Kudle, Om & Half Moon beaches",
+      "Longtail boat ride to secluded Paradise Beach",
+      "Mirjan Fort & Honnavar mangrove boardwalk stop",
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: "Arrival & Kudle Beach Sunset",
+        location: "Gokarna",
+        description:
+          "Transfer from Goa or Hubballi to your Gokarna seaside retreat. Spend the evening unwinding along Kudle Beach.",
+        meals: "None",
+        stay: "Seaside Resort, Gokarna",
+      },
+      {
+        day: 2,
+        title: "Five-Beach Coastal Trail & Boat Ride",
+        location: "Gokarna",
+        description:
+          "Morning trail across Kudle, Om, and Half Moon beaches, returning by local boat past dolphin-spotting coves.",
+        meals: "Breakfast",
+        stay: "Seaside Resort, Gokarna",
+      },
+      {
+        day: 3,
+        title: "Mirjan Fort & Honnavar Mangrove Walk",
+        location: "Karwar / Honnavar",
+        description:
+          "Half-day excursion to moss-lined Mirjan Fort and peaceful Sharavati backwater boardwalk.",
+        meals: "Breakfast",
+        stay: "Seaside Resort, Gokarna",
+      },
+      {
+        day: 4,
+        title: "Departure",
+        location: "Gokarna",
+        description: "Morning coastal breakfast and return transfer.",
+        meals: "Breakfast",
+        stay: "Departure",
+      },
+    ],
+    inclusions: [
+      "3 nights beachfront stay with daily breakfast",
+      "Private AC transfers & local beach-hop boat excursion",
+    ],
+    exclusions: ["Flights/train tickets, lunches, dinners & 5% GST"],
+    cancellationPolicy: [
+      "21+ days before departure: 85% refundable",
+      "0–20 days before departure: Non-refundable",
+    ],
+    reviews: [],
+    featuredOnHome: false,
+  },
+  {
+    slug: "lakshadweep-coral-lagoon-getaway",
+    title: "Lakshadweep Coral Lagoons & Agatti Escape",
+    destinationSlug: "lakshadweep",
+    destinationName: "Lakshadweep",
+    scope: "India",
+    category: "Beach Holidays",
+    duration: "4 Nights / 5 Days",
+    days: 5,
+    nights: 4,
+    startingPriceInr: 39900,
+    shortDescription:
+      "Crystal-clear lagoons in Agatti, Bangaram sandbank excursions, and coral reef snorkeling with permits handled.",
+    overview:
+      "Experience one of India's cleanest coral island archipelagos with entry permits, Agatti airport transfers, and lagoon boat excursions seamlessly coordinated.",
+    departureInfo: "Seasonal departures (Oct – May) · Arrival at Agatti Airport (AGX) via Kochi",
+    accommodation: "4 Nights Beachfront Island Resort / Cottage on Agatti",
+    transport: "Airport transfers & inter-island lagoon speedboats",
+    mealsSummary: "All Meals (Breakfast, Lunch & Dinner) included",
+    image:
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80",
+    ],
+    highlights: [
+      "Lakshadweep entry permit & heritage clearance arranged",
+      "Full-day Bangaram & Thinnakara sandbank boat trip",
+      "Snorkeling & glass-bottom coral reef viewing",
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: "Agatti Arrival & Lagoon Orientation",
+        location: "Agatti Island",
+        description:
+          "Fly over turquoise coral atolls into Agatti Airport. Transfer to your beachfront cottage and enjoy sunset on the lagoon.",
+        meals: "Lunch & Dinner",
+        stay: "Beachfront Cottage, Agatti",
+      },
+      {
+        day: 2,
+        title: "Bangaram & Thinnakara Island Excursion",
+        location: "Bangaram",
+        description:
+          "Speedboat excursion across emerald lagoons to Bangaram and Thinnakara's powdery white sandbanks.",
+        meals: "Breakfast, Lunch & Dinner",
+        stay: "Beachfront Cottage, Agatti",
+      },
+      {
+        day: 3,
+        title: "Kalpitti Reef Snorkeling & Kayaking",
+        location: "Kalpitti",
+        description:
+          "Guided shallow-water snorkeling and glass-bottom boat viewing over vibrant coral gardens.",
+        meals: "Breakfast, Lunch & Dinner",
+        stay: "Beachfront Cottage, Agatti",
+      },
+      {
+        day: 4,
+        title: "Island Leisure & Sunset Shore Walk",
+        location: "Agatti Island",
+        description: "Unhurried day by the beach with optional kayaking or scuba sessions.",
+        meals: "Breakfast, Lunch & Dinner",
+        stay: "Beachfront Cottage, Agatti",
+      },
+      {
+        day: 5,
+        title: "Agatti Departure",
+        location: "Agatti",
+        description: "Morning transfer to Agatti Airport for your return flight to Kochi.",
+        meals: "Breakfast",
+        stay: "Departure",
+      },
+    ],
+    inclusions: [
+      "4 nights beachfront stay with all meals",
+      "Lakshadweep entry permit processing & lagoon boat excursions",
+      "Agatti airport pickup & drop",
+    ],
+    exclusions: ["Flights to/from Agatti, scuba certification dives & 5% GST"],
+    cancellationPolicy: [
+      "30+ days before departure: 85% refundable (permit fees non-refundable)",
+      "0–29 days before departure: Non-refundable",
+    ],
+    reviews: [],
+    featuredOnHome: false,
+  },
+  {
+    slug: "pondicherry-french-quarter-coast",
+    title: "Pondicherry French Quarter & Serenity Beach",
+    destinationSlug: "pondicherry",
+    destinationName: "Pondicherry",
+    scope: "India",
+    category: "Beach Holidays",
+    duration: "3 Nights / 4 Days",
+    days: 4,
+    nights: 3,
+    startingPriceInr: 17200,
+    shortDescription:
+      "White Town heritage walks, sunrise along Promenade Beach, and boat rides to Chunnambar Paradise Island.",
+    overview:
+      "A breezy coastal break combining Pondicherry's pastel colonial streets and coastal cafés with quiet mornings along Serenity and Paradise beaches.",
+    departureInfo: "Year-round departures · Arrival via Chennai Airport (MAA) or Pondicherry",
+    accommodation: "3 Nights White Town Heritage Boutique Hotel",
+    transport: "Private AC Sedan / SUV from Chennai & local sightseeing",
+    mealsSummary: "Daily Breakfast included",
+    image:
+      "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=80",
+    ],
+    highlights: [
+      "White Town colonial boulevard & café walk",
+      "Paradise Beach boat ride from Chunnambar Boathouse",
+      "Serenity Beach sunrise & Auroville visit",
+    ],
+    itinerary: [
+      {
+        day: 1,
+        title: "Chennai to Pondicherry & Promenade Evening",
+        location: "Pondicherry",
+        description:
+          "Scenic East Coast Road drive from Chennai. Evening stroll along Rock / Promenade Beach.",
+        meals: "None",
+        stay: "Boutique Hotel, White Town",
+      },
+      {
+        day: 2,
+        title: "White Town Heritage & Paradise Beach",
+        location: "Pondicherry",
+        description:
+          "Morning walk through White Town's bougainvillea-draped streets, followed by an afternoon boat trip to Paradise Beach.",
+        meals: "Breakfast",
+        stay: "Boutique Hotel, White Town",
+      },
+      {
+        day: 3,
+        title: "Serenity Beach & Auroville",
+        location: "Auroville",
+        description:
+          "Sunrise at Serenity Beach and peaceful visit to Auroville Visitor Centre and local pottery studios.",
+        meals: "Breakfast",
+        stay: "Boutique Hotel, White Town",
+      },
+      {
+        day: 4,
+        title: "Return to Chennai",
+        location: "Chennai",
+        description: "Morning checkout and drive back to Chennai Airport or station.",
+        meals: "Breakfast",
+        stay: "Departure",
+      },
+    ],
+    inclusions: [
+      "3 nights boutique hotel stay with breakfast",
+      "Private AC transport from Chennai & local sightseeing",
+    ],
+    exclusions: ["Flights/rail, Chunnambar boat tickets, lunches, dinners & 5% GST"],
+    cancellationPolicy: [
+      "15+ days before departure: 80% refundable",
+      "0–14 days before departure: Non-refundable",
+    ],
+    reviews: [],
+    featuredOnHome: false,
   },
 ];
 

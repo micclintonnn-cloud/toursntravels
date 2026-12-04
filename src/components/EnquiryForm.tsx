@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { CheckCircle2, MessageCircle, Send } from "lucide-react";
+import { CheckCircle2, MessageCircle, Send, Route } from "lucide-react";
 import { destinations } from "@/data/destinations";
-import { tourPackages, travelStyles } from "@/data/packages";
+import { tourPackages, travelStyles, formatInr } from "@/data/packages";
+import {
+  RATE_PER_KM_INR,
+  sourceCities,
+  estimateRouteFare,
+} from "@/data/distances";
 import { getWhatsAppUrl } from "@/config/site";
 
 interface EnquiryFormProps {
@@ -35,6 +40,8 @@ export function EnquiryForm({
   const [departureCity, setDepartureCity] = useState("Mumbai");
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const validate = (): boolean => {
@@ -56,10 +63,57 @@ export function EnquiryForm({
     return Object.keys(nextErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const matchedDest = destinations.find((d) => d.slug === destination);
+  const routeEstimate =
+    mode === "plan" && destination
+      ? estimateRouteFare(departureCity, destination)
+      : null;
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError("");
     if (!validate()) return;
-    setSubmitted(true);
+
+    const matchedPkg = tourPackages.find((p) => p.slug === selectedPackage);
+
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          formType: mode,
+          fullName: fullName.trim(),
+          phone: phone.trim(),
+          email: email.trim(),
+          departureCity: departureCity.trim(),
+          destination: matchedDest?.name || destination,
+          packageTitle: matchedPkg?.title || (selectedPackage || "Custom Itinerary"),
+          travelStyle: mode === "plan" ? travelStyle : "",
+          travelDate,
+          travellers: mode === "plan" ? travellers : "",
+          distanceKm: routeEstimate?.roundTripKm ?? "",
+          tripType: routeEstimate?.roadReachable ? "round-trip" : "",
+          ratePerKm: routeEstimate?.roadReachable ? RATE_PER_KM_INR : "",
+          estimatedTotal: routeEstimate?.roundTripPriceInr ?? "",
+          message: message.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        setSubmitError(
+          data.error || "Unable to submit your enquiry right now. Please try WhatsApp."
+        );
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setSubmitError(
+        "Network error while submitting your enquiry. Please try again or use WhatsApp."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const whatsappSummary = `Hello Shubhra Tours & Travels, I would like to enquire about a trip.\nName: ${fullName || "Traveller"}\nDestination: ${destination || "Open to suggestions"}\nPackage: ${selectedPackage || "Custom Itinerary"}\nTravel Date: ${travelDate || "Flexible"}\nTravellers: ${travellers}\nDeparture City: ${departureCity}`;
@@ -172,16 +226,22 @@ export function EnquiryForm({
             htmlFor="enquiry-departure"
             className="block text-xs font-semibold uppercase tracking-wider text-charcoal-700"
           >
-            Departure City
+            Source / Departure City
           </label>
           <input
             id="enquiry-departure"
             type="text"
+            list="enquiry-source-cities"
             value={departureCity}
             onChange={(e) => setDepartureCity(e.target.value)}
-            placeholder="e.g. Mumbai / Pune / Delhi"
+            placeholder="e.g. Mumbai / Pune / Beed"
             className="mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl border border-navy-900/15 bg-ivory-100 px-3.5 py-2.5 text-sm text-navy-900 focus:border-royal-600 focus:bg-white focus:outline-none sm:px-4"
           />
+          <datalist id="enquiry-source-cities">
+            {sourceCities.map((c) => (
+              <option key={c.name} value={c.name} />
+            ))}
+          </datalist>
         </div>
 
         {mode === "plan" && (
@@ -313,13 +373,43 @@ export function EnquiryForm({
         </div>
       </div>
 
+      {routeEstimate && routeEstimate.roadReachable && routeEstimate.roundTripKm !== null && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-900/12 bg-ivory-200 px-4 py-3 text-xs text-charcoal-700">
+          <span className="inline-flex items-center gap-2 font-medium">
+            <Route className="h-4 w-4 shrink-0 text-royal-700" />
+            <span>
+              Estimated road distance ({routeEstimate.sourceCity} &rarr;{" "}
+              {matchedDest?.name}): ~{routeEstimate.oneWayKm} km one-way / ~
+              {routeEstimate.roundTripKm} km round-trip
+            </span>
+          </span>
+          <span className="font-bold text-navy-900">
+            &#8377;{RATE_PER_KM_INR}/km: {formatInr(routeEstimate.oneWayPriceInr!)} one-way ·{" "}
+            {formatInr(routeEstimate.roundTripPriceInr!)} round-trip
+          </span>
+        </div>
+      )}
+
+      {submitError && (
+        <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-100 px-4 py-2.5 text-xs font-semibold text-navy-900">
+          {submitError}
+        </p>
+      )}
+
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="submit"
-          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-royal-700 transition-colors cursor-pointer sm:w-auto"
+          disabled={submitting}
+          className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-navy-900 px-7 py-3 text-sm font-semibold text-white shadow-sm hover:bg-royal-700 disabled:opacity-60 transition-colors cursor-pointer sm:w-auto"
         >
           <Send className="h-4 w-4 shrink-0 text-gold-500" />
-          <span>{mode === "contact" ? "Send Message" : "Request Custom Quote"}</span>
+          <span>
+            {submitting
+              ? "Submitting..."
+              : mode === "contact"
+                ? "Send Message"
+                : "Request Custom Quote"}
+          </span>
         </button>
 
         <a

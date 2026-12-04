@@ -2,9 +2,14 @@
 
 import React, { useState, useMemo } from "react";
 import { useSearchParams } from "next/navigation";
-import { SlidersHorizontal, RotateCcw } from "lucide-react";
-import { tourPackages, travelStyles } from "@/data/packages";
+import { SlidersHorizontal, RotateCcw, Route } from "lucide-react";
+import { tourPackages, travelStyles, formatInr } from "@/data/packages";
 import { destinations } from "@/data/destinations";
+import {
+  RATE_PER_KM_INR,
+  sourceCities,
+  estimateRouteFare,
+} from "@/data/distances";
 import { PackageCard } from "./PackageCard";
 import { siteConfig } from "@/config/site";
 
@@ -14,14 +19,21 @@ export function PackagesExplorer() {
   const initialDest = searchParams.get("destination") || "";
   const initialCategory = searchParams.get("category") || "All";
   const initialGroup = searchParams.get("group") === "true";
+  const initialDeparture = searchParams.get("departure") || "Mumbai";
 
   const [scope, setScope] = useState(initialScope);
   const [destinationSlug, setDestinationSlug] = useState(initialDest);
+  const [sourceCity, setSourceCity] = useState(initialDeparture);
   const [category, setCategory] = useState(initialCategory);
   const [groupOnly, setGroupOnly] = useState(initialGroup);
   const [sortBy, setSortBy] = useState<
     "featured" | "price-asc" | "price-desc" | "duration"
   >("featured");
+
+  const routeEstimate = useMemo(
+    () => (destinationSlug ? estimateRouteFare(sourceCity, destinationSlug) : null),
+    [sourceCity, destinationSlug]
+  );
 
   const filtered = useMemo(() => {
     const list = tourPackages.filter((pkg) => {
@@ -47,6 +59,7 @@ export function PackagesExplorer() {
   const resetFilters = () => {
     setScope("All");
     setDestinationSlug("");
+    setSourceCity("Mumbai");
     setCategory("All");
     setGroupOnly(false);
     setSortBy("featured");
@@ -60,7 +73,7 @@ export function PackagesExplorer() {
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-navy-900/10 pb-3.5">
             <div className="flex items-center gap-2 text-sm font-semibold text-navy-900">
               <SlidersHorizontal className="h-4 w-4 shrink-0 text-royal-700" />
-              <span>Filter Packages</span>
+              <span>Filter Packages &amp; Route Estimate</span>
             </div>
             <button
               type="button"
@@ -72,23 +85,25 @@ export function PackagesExplorer() {
             </button>
           </div>
 
-          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-4 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-6">
             <div className="min-w-0">
               <label
-                htmlFor="filter-scope"
+                htmlFor="filter-source"
                 className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500"
               >
-                Region Scope
+                Source City
               </label>
               <select
-                id="filter-scope"
-                value={scope}
-                onChange={(e) => setScope(e.target.value)}
+                id="filter-source"
+                value={sourceCity}
+                onChange={(e) => setSourceCity(e.target.value)}
                 className="mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl border border-navy-900/15 bg-ivory-100 px-3 py-2 text-sm font-medium text-navy-900 focus:border-royal-600 focus:bg-white focus:outline-none"
               >
-                <option value="All">All (India &amp; International)</option>
-                <option value="India">India Tours</option>
-                <option value="International">International Tours</option>
+                {sourceCities.map((c) => (
+                  <option key={c.name} value={c.name}>
+                    {c.name}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -111,6 +126,25 @@ export function PackagesExplorer() {
                     {d.name}
                   </option>
                 ))}
+              </select>
+            </div>
+
+            <div className="min-w-0">
+              <label
+                htmlFor="filter-scope"
+                className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500"
+              >
+                Region Scope
+              </label>
+              <select
+                id="filter-scope"
+                value={scope}
+                onChange={(e) => setScope(e.target.value)}
+                className="mt-1.5 min-h-[44px] w-full min-w-0 rounded-xl border border-navy-900/15 bg-ivory-100 px-3 py-2 text-sm font-medium text-navy-900 focus:border-royal-600 focus:bg-white focus:outline-none"
+              >
+                <option value="All">All Regions</option>
+                <option value="India">India Tours</option>
+                <option value="International">International Tours</option>
               </select>
             </div>
 
@@ -164,7 +198,7 @@ export function PackagesExplorer() {
               </select>
             </div>
 
-            <div className="flex items-end sm:col-span-2 lg:col-span-1">
+            <div className="flex items-end">
               <label className="flex min-h-[44px] w-full cursor-pointer items-center gap-2.5 rounded-xl border border-navy-900/15 bg-ivory-100 px-3.5 py-2 text-sm font-medium text-navy-900 hover:bg-ivory-200 transition-colors">
                 <input
                   type="checkbox"
@@ -172,10 +206,27 @@ export function PackagesExplorer() {
                   onChange={(e) => setGroupOnly(e.target.checked)}
                   className="h-4 w-4 shrink-0 rounded border-navy-900/30 text-royal-700 focus:ring-royal-600"
                 />
-                <span>Group Tours Only</span>
+                <span>Group Only</span>
               </label>
             </div>
           </div>
+
+          {routeEstimate && routeEstimate.roadReachable && routeEstimate.oneWayKm !== null && (
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-navy-900/10 bg-ivory-200 px-4 py-3 text-xs text-charcoal-700">
+              <span className="inline-flex items-center gap-2 font-medium">
+                <Route className="h-4 w-4 shrink-0 text-royal-700" />
+                <span>
+                  Road estimate ({routeEstimate.sourceCity} &rarr;{" "}
+                  {destinations.find((d) => d.slug === routeEstimate.destinationSlug)?.name}):
+                  ~{routeEstimate.oneWayKm} km one-way / ~{routeEstimate.roundTripKm} km round-trip
+                </span>
+              </span>
+              <span className="font-bold text-navy-900">
+                &#8377;{RATE_PER_KM_INR}/km: {formatInr(routeEstimate.oneWayPriceInr!)} one-way ·{" "}
+                {formatInr(routeEstimate.roundTripPriceInr!)} round-trip
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="mt-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">

@@ -1,20 +1,15 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import { MapPin, PlaneTakeoff, Calendar, Users, Search } from "lucide-react";
+import { MapPin, PlaneTakeoff, Calendar, Users, Search, Route } from "lucide-react";
 import { destinations } from "@/data/destinations";
-
-const departureCities = [
-  "Mumbai",
-  "Pune",
-  "Delhi NCR",
-  "Bengaluru",
-  "Hyderabad",
-  "Ahmedabad",
-  "Kolkata",
-  "Chennai",
-];
+import { formatInr } from "@/data/packages";
+import {
+  RATE_PER_KM_INR,
+  sourceCities,
+  estimateRouteFare,
+} from "@/data/distances";
 
 interface TravelSearchBarProps {
   initialDestination?: string;
@@ -34,6 +29,11 @@ export function TravelSearchBar({
   const [departure, setDeparture] = useState(initialDeparture);
   const [travelDate, setTravelDate] = useState(initialDate);
   const [travellers, setTravellers] = useState(initialTravellers);
+
+  const routeEstimate = useMemo(
+    () => (destination ? estimateRouteFare(departure, destination) : null),
+    [departure, destination]
+  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,7 +78,7 @@ export function TravelSearchBar({
           </div>
         </div>
 
-        {/* Departure City */}
+        {/* Departure / Source City */}
         <div className="lg:col-span-3 flex min-w-0 items-center gap-2.5 rounded-xl px-2.5 py-2 hover:bg-ivory-200/70 transition-colors sm:px-3 sm:py-2.5 lg:border-l lg:border-navy-900/10">
           <PlaneTakeoff className="h-5 w-5 shrink-0 text-royal-700" />
           <div className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ export function TravelSearchBar({
               htmlFor="search-departure"
               className="block text-[11px] font-semibold uppercase tracking-wider text-charcoal-500"
             >
-              Departure City
+              Source City
             </label>
             <select
               id="search-departure"
@@ -94,9 +94,9 @@ export function TravelSearchBar({
               onChange={(e) => setDeparture(e.target.value)}
               className="mt-0.5 min-h-[36px] w-full min-w-0 max-w-full bg-transparent text-sm font-semibold text-navy-900 focus:outline-none"
             >
-              {departureCities.map((city) => (
-                <option key={city} value={city}>
-                  {city}
+              {sourceCities.map((city) => (
+                <option key={city.name} value={city.name}>
+                  {city.name}
                 </option>
               ))}
             </select>
@@ -159,6 +159,25 @@ export function TravelSearchBar({
           </button>
         </div>
       </div>
+
+      {/* Live Source-to-Destination ₹11/km Fare Strip */}
+      {routeEstimate && routeEstimate.roadReachable && routeEstimate.oneWayKm !== null && (
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-navy-900/10 pt-2.5 text-xs text-charcoal-700">
+          <div className="flex items-center gap-2 min-w-0">
+            <Route className="h-4 w-4 shrink-0 text-royal-700" />
+            <span className="break-words">
+              Estimated road distance ({routeEstimate.sourceCity} &rarr;{" "}
+              {destinations.find((d) => d.slug === routeEstimate.destinationSlug)?.name}):{" "}
+              <strong className="text-navy-900">~{routeEstimate.oneWayKm} km</strong>{" "}
+              one-way
+            </span>
+          </div>
+          <span className="font-semibold text-navy-900">
+            &#8377;{RATE_PER_KM_INR}/km: {formatInr(routeEstimate.oneWayPriceInr!)} one-way ·{" "}
+            {formatInr(routeEstimate.roundTripPriceInr!)} round-trip
+          </span>
+        </div>
+      )}
     </form>
   );
 }

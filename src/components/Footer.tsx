@@ -8,8 +8,8 @@ const popularDestinations = [
   { name: "Kashmir", href: "/destinations/kashmir" },
   { name: "Ladakh", href: "/destinations/ladakh" },
   { name: "Kerala", href: "/destinations/kerala" },
-  { name: "Rajasthan", href: "/destinations/rajasthan" },
-  { name: "Meghalaya", href: "/destinations/meghalaya" },
+  { name: "Goa & Gokarna Beaches", href: "/destinations?filter=Beaches" },
+  { name: "Lakshadweep", href: "/destinations/lakshadweep" },
   { name: "Andaman", href: "/destinations/andaman" },
 ];
 
@@ -109,12 +109,20 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-ivory-200/80">
               <li className="flex items-start gap-2.5">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />
-                <a
-                  href={siteConfig.contact.phoneHref}
-                  className="break-words hover:text-white transition-colors"
-                >
-                  {siteConfig.contact.phoneDisplay}
-                </a>
+                <div className="flex flex-col gap-1">
+                  <a
+                    href={siteConfig.contact.phoneHref}
+                    className="break-words hover:text-white transition-colors"
+                  >
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
+                  <a
+                    href={siteConfig.contact.secondaryPhoneHref}
+                    className="break-words hover:text-white transition-colors"
+                  >
+                    {siteConfig.contact.secondaryPhoneDisplay}
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gold-500" />

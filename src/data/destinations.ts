@@ -12,6 +12,7 @@ export interface Destination {
   image: string;
   gallery: string[];
   featuredOnHome?: boolean;
+  isBeachDestination?: boolean;
 }
 
 export const destinations: Destination[] = [
@@ -119,6 +120,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: true,
+    isBeachDestination: true,
   },
   {
     slug: "rajasthan",
@@ -171,6 +173,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: true,
+    isBeachDestination: true,
   },
   {
     slug: "meghalaya",
@@ -223,6 +226,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: true,
+    isBeachDestination: true,
   },
   {
     slug: "uttarakhand",
@@ -275,6 +279,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: true,
+    isBeachDestination: true,
   },
   {
     slug: "dubai",
@@ -325,6 +330,7 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: false,
+    isBeachDestination: true,
   },
   {
     slug: "switzerland",
@@ -350,6 +356,85 @@ export const destinations: Destination[] = [
       "https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=1200&q=80",
     ],
     featuredOnHome: false,
+  },
+  {
+    slug: "gokarna",
+    name: "Gokarna",
+    region: "South India",
+    category: "India",
+    tagline: "Crescent coves, cliffside trails & serene shores",
+    shortDescription:
+      "Hike between Kudle, Om, Half Moon, and Paradise beaches along Karnataka's tranquil Arabian Sea coastline.",
+    overview:
+      "A quieter, soulful coastal alternative along the Western Ghats shore, Gokarna pairs scenic headland beach trails and golden sunsets with peaceful seaside cottages and temple heritage.",
+    bestTime: "October – March",
+    idealDuration: "3 to 5 Days",
+    highlights: [
+      "Om Beach & Kudle Beach sunset ridge walk",
+      "Half Moon & Paradise Beach boat excursion",
+      "Mirjan Fort & Honnavar backwater boardwalk",
+      "Mahabaleshwar Temple & coastal local cuisine",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+      "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=1200&q=80",
+    ],
+    featuredOnHome: false,
+    isBeachDestination: true,
+  },
+  {
+    slug: "pondicherry",
+    name: "Pondicherry",
+    region: "South India",
+    category: "India",
+    tagline: "French boulevards, Bay of Bengal promenade & quiet coves",
+    shortDescription:
+      "Stroll White Town's mustard-walled lanes, cycle along Rock Beach at sunrise, and unwind at Serenity and Paradise beaches.",
+    overview:
+      "Blending French colonial charm with Tamil coastal warmth, Pondicherry offers café-lined seaside promenades, Auroville's tranquil gardens, and clean Bay of Bengal beaches.",
+    bestTime: "October – March",
+    idealDuration: "3 to 4 Days",
+    highlights: [
+      "White Town French Quarter walking trail",
+      "Sunrise along Promenade / Rock Beach",
+      "Boat ride to Chunnambar Paradise Beach",
+      "Auroville Matrimandir visitor trail & Serenity Beach",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1590523741831-ab7e8b8f9c7f?auto=format&fit=crop&w=1200&q=80",
+    ],
+    featuredOnHome: false,
+    isBeachDestination: true,
+  },
+  {
+    slug: "lakshadweep",
+    name: "Lakshadweep",
+    region: "Islands",
+    category: "India",
+    tagline: "Coral atolls, glass-clear lagoons & unspoiled sands",
+    shortDescription:
+      "Swim in Agatti and Bangaram's turquoise coral lagoons, kayak over shallow reefs, and experience true island stillness.",
+    overview:
+      "India's coral archipelago off the Kerala coast offers pristine white-sand beaches, sheltered aquamarine lagoons, and regulated eco-friendly island stays.",
+    bestTime: "October – May",
+    idealDuration: "4 to 5 Days",
+    highlights: [
+      "Agatti & Bangaram turquoise lagoon exploration",
+      "Guided coral reef snorkeling & glass-bottom boating",
+      "Kalpitti & Thinnakara uninhabited sandbank excursion",
+      "Beachfront island cottages with fresh coastal meals",
+    ],
+    image:
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      "https://images.unsplash.com/photo-1540202404-a2f29016b523?auto=format&fit=crop&w=1200&q=80",
+    ],
+    featuredOnHome: false,
+    isBeachDestination: true,
   },
 ];
 

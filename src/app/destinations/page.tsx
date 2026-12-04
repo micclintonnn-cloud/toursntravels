@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { DestinationsExplorer } from "@/components/DestinationsExplorer";
 import { CtaBanner } from "@/components/CtaBanner";
@@ -6,7 +6,7 @@ import { CtaBanner } from "@/components/CtaBanner";
 export const metadata: Metadata = {
   title: "Destinations",
   description:
-    "Explore curated Indian and international travel destinations with Shubhra Tours & Travels.",
+    "Explore curated Indian, beach, island, and international travel destinations with Shubhra Tours & Travels.",
 };
 
 export default function DestinationsPage() {
@@ -21,13 +21,21 @@ export default function DestinationsPage() {
             Explore Destinations
           </h1>
           <p className="mt-3 max-w-2xl text-[clamp(0.875rem,2vw,1rem)] leading-relaxed text-ivory-200/85">
-            From snow-crowned Himalayan passes and desert palaces to tropical
-            lagoons and international cityscapes.
+            From snow-crowned Himalayan passes and desert palaces to sunlit
+            beaches, coral lagoons, and international cityscapes.
           </p>
         </div>
       </section>
 
-      <DestinationsExplorer />
+      <Suspense
+        fallback={
+          <div className="mx-auto max-w-7xl px-3 py-16 text-sm text-charcoal-500 sm:px-6 lg:px-8">
+            Loading destinations...
+          </div>
+        }
+      >
+        <DestinationsExplorer />
+      </Suspense>
       <CtaBanner />
     </>
   );

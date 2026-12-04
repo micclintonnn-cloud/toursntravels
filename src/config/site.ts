@@ -6,10 +6,14 @@ export const siteConfig = {
     "Thoughtfully planned Indian and international holidays, curated itineraries, and dependable travel assistance.",
   contact: {
     phoneDisplay:
-      process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "+918169883255",
+      process.env.NEXT_PUBLIC_CONTACT_PHONE_DISPLAY || "+91 81698 83255",
     phoneHref: process.env.NEXT_PUBLIC_CONTACT_PHONE_HREF || "tel:+918169883255",
+    secondaryPhoneDisplay:
+      process.env.NEXT_PUBLIC_CONTACT_PHONE_2_DISPLAY || "+91 74478 52578",
+    secondaryPhoneHref:
+      process.env.NEXT_PUBLIC_CONTACT_PHONE_2_HREF || "tel:+917447852578",
     whatsappNumber:
-      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "+918169883255",
+      process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "918169883255",
     email:
       process.env.NEXT_PUBLIC_CONTACT_EMAIL ||
       "enquiries@shubhratravels.example",
@@ -36,6 +40,7 @@ export const siteConfig = {
 };
 
 export function getWhatsAppUrl(message: string): string {
+  const digits = siteConfig.contact.whatsappNumber.replace(/\D/g, "");
   const encoded = encodeURIComponent(message);
-  return `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encoded}`;
+  return `https://wa.me/${digits}?text=${encoded}`;
 }

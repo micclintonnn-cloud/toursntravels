@@ -393,6 +393,13 @@ export default async function PackageDetailPage({
                   <span className="break-words">{siteConfig.contact.phoneDisplay}</span>
                 </a>
                 <a
+                  href={siteConfig.contact.secondaryPhoneHref}
+                  className="flex min-h-[36px] items-center gap-2 text-sm font-semibold text-navy-900 hover:text-royal-700"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-royal-700" />
+                  <span className="break-words">{siteConfig.contact.secondaryPhoneDisplay}</span>
+                </a>
+                <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"

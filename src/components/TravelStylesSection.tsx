@@ -9,6 +9,7 @@ import {
   Crown,
   Sparkles,
   Briefcase,
+  Waves,
   ArrowRight,
 } from "lucide-react";
 import { travelStyles } from "@/data/packages";
@@ -22,6 +23,7 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   Crown,
   Sparkles,
   Briefcase,
+  Waves,
 };
 
 export function TravelStylesSection() {
@@ -46,7 +48,7 @@ export function TravelStylesSection() {
           </Link>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-3.5 sm:mt-10 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {travelStyles.map((style) => {
             const Icon = iconMap[style.iconName] || Compass;
             return (

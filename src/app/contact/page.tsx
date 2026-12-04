@@ -53,6 +53,12 @@ export default function ContactPage() {
                     >
                       {siteConfig.contact.phoneDisplay}
                     </a>
+                    <a
+                      href={siteConfig.contact.secondaryPhoneHref}
+                      className="mt-0.5 block break-words text-sm font-semibold text-navy-900 hover:text-royal-700"
+                    >
+                      {siteConfig.contact.secondaryPhoneDisplay}
+                    </a>
                   </div>
                 </div>
 

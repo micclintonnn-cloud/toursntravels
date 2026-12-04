@@ -1,11 +1,13 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import { destinations } from "@/data/destinations";
 import { DestinationCard } from "./DestinationCard";
 
 const regionFilters = [
   "All",
+  "Beaches",
   "North India",
   "South India",
   "West India",
@@ -15,13 +17,19 @@ const regionFilters = [
 ] as const;
 
 export function DestinationsExplorer() {
-  const [selectedRegion, setSelectedRegion] = useState<string>("All");
+  const searchParams = useSearchParams();
+  const initialFilter = searchParams.get("filter") || "All";
+  const [selectedRegion, setSelectedRegion] = useState<string>(initialFilter);
   const [searchQuery, setSearchQuery] = useState("");
 
   const filtered = useMemo(() => {
     return destinations.filter((dest) => {
       const matchesRegion =
-        selectedRegion === "All" || dest.region === selectedRegion;
+        selectedRegion === "All"
+          ? true
+          : selectedRegion === "Beaches"
+            ? Boolean(dest.isBeachDestination)
+            : dest.region === selectedRegion;
       const q = searchQuery.trim().toLowerCase();
       const matchesSearch =
         !q ||

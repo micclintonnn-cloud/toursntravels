@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, MessageCircle, Phone, ArrowLeft } from "lucide-react";
 import { formatInr } from "@/data/packages";
+import { RATE_PER_KM_INR } from "@/data/distances";
 import { siteConfig, getWhatsAppUrl } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -17,9 +18,12 @@ export default async function BookingConfirmationPage({
     ref?: string;
     pkg?: string;
     name?: string;
+    source?: string;
     date?: string;
     travellers?: string;
     tier?: string;
+    km?: string;
+    roadFare?: string;
     estimate?: string;
   }>;
 }) {
@@ -27,13 +31,16 @@ export default async function BookingConfirmationPage({
   const refId = params.ref || "STT-REQUEST";
   const pkgTitle = params.pkg || "Selected Tour Package";
   const travellerName = params.name || "Valued Traveller";
+  const sourceCity = params.source || "";
   const travelDate = params.date || "To be confirmed";
   const travellers = params.travellers || "2 Travellers";
   const tier = params.tier || "Deluxe 4-Star";
+  const kmNum = Number(params.km || "0");
+  const roadFareNum = Number(params.roadFare || "0");
   const estimateNum = Number(params.estimate || "0");
 
   const whatsappHref = getWhatsAppUrl(
-    `Hello Shubhra Tours & Travels, I have submitted booking request ${refId} for "${pkgTitle}" starting ${travelDate}.`
+    `Hello Shubhra Tours & Travels, I have submitted booking request ${refId} for "${pkgTitle}" starting ${travelDate}${sourceCity ? ` from ${sourceCity}` : ""}.`
   );
 
   return (
@@ -65,6 +72,12 @@ export default async function BookingConfirmationPage({
                 {pkgTitle}
               </span>
             </div>
+            {sourceCity && (
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
+                <span className="text-charcoal-500">Source City</span>
+                <span className="font-semibold text-navy-900">{sourceCity}</span>
+              </div>
+            )}
             <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
               <span className="text-charcoal-500">Preferred Start Date</span>
               <span className="font-semibold text-navy-900">{travelDate}</span>
@@ -77,9 +90,19 @@ export default async function BookingConfirmationPage({
               <span className="text-charcoal-500">Hotel Category</span>
               <span className="font-semibold text-navy-900">{tier}</span>
             </div>
+            {kmNum > 0 && roadFareNum > 0 && (
+              <div className="flex flex-col gap-1 sm:flex-row sm:justify-between sm:gap-4">
+                <span className="text-charcoal-500">
+                  Road Transfer (~{kmNum} km &times; &#8377;{RATE_PER_KM_INR}/km)
+                </span>
+                <span className="font-semibold text-navy-900">
+                  {formatInr(roadFareNum)}
+                </span>
+              </div>
+            )}
             {estimateNum > 0 && (
               <div className="flex flex-col gap-1 border-t border-navy-900/10 pt-3 sm:flex-row sm:justify-between sm:gap-4">
-                <span className="text-charcoal-600">Illustrative Estimate</span>
+                <span className="text-charcoal-600">Combined Estimate</span>
                 <span className="font-bold text-navy-900">
                   {formatInr(estimateNum)}
                 </span>
